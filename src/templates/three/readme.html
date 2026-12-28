@@ -1,0 +1,48 @@
+<p>You get a scene, a camera and a renderer that fill the output. Add things to the scene and Zap draws it. Three.js ships with Zap, so this works offline.</p>
+
+<h3>What you can use</h3>
+<dl>
+<dt>THREE</dt><dd>The whole library, such as <code>THREE.Mesh</code>.</dd>
+<dt>scene</dt><dd>The scene that gets drawn.</dd>
+<dt>camera</dt><dd>A perspective camera at <code>(0, 0, 5)</code>.</dd>
+<dt>controls</dt><dd>Drag to orbit and scroll to zoom. Turned on as soon as you mention it, such as <code>controls.autoRotate = true</code>.</dd>
+<dt>renderer</dt><dd>The WebGL renderer, with shadows on.</dd>
+<dt>loop(fn)</dt><dd>Calls your function every frame with <code>t</code>, <code>dt</code> and <code>frame</code>, then draws the scene.</dd>
+<dt>size, mouse, keys, width, height</dt><dd>The same as in the Canvas template.</dd>
+</dl>
+<p>You can declare your own <code>scene</code> or <code>camera</code> with the same name and Zap draws with yours. Code that makes its own renderer works too.</p>
+
+<h3>A spinning shape</h3>
+<pre>const knot = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(1, 0.35, 160, 24),
+  new THREE.MeshNormalMaterial(),
+);
+scene.add(knot);
+
+loop((t) => {
+  knot.rotation.set(t * 0.4, t * 0.6, 0);
+});</pre>
+
+<h3>Add-ons</h3>
+<p>Everything in Three's add-ons folder can be imported: loaders, effects, controls and helpers.</p>
+<pre>import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const ball = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.2, 1),
+  new THREE.MeshBasicMaterial({ color: '#f7df1e', wireframe: true }),
+);
+scene.add(ball);
+
+const effects = new EffectComposer(renderer);
+effects.addPass(new RenderPass(scene, camera));
+effects.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), 1.2, 0.6, 0));
+
+// Drawing it yourself? Use requestAnimationFrame instead of loop.
+function draw(ms) {
+  requestAnimationFrame(draw);
+  ball.rotation.y = ms / 1500;
+  effects.render();
+}
+requestAnimationFrame(draw);</pre>

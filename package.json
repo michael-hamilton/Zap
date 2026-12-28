@@ -1,29 +1,31 @@
 {
   "name": "zap",
-  "version": "0.1.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "tauri": "tauri"
-  },
-  "keywords": [],
-  "author": "",
+  "productName": "Zap",
+  "version": "0.2.0",
+  "description": "A coding sandbox for graphics and demoscene sketches in JavaScript",
+  "main": "src/main/main.js",
+  "private": true,
   "license": "ISC",
-  "devDependencies": {
-    "@tauri-apps/cli": "^1.2.2",
-    "sass": "^1.57.1",
-    "vite": "^4.0.3"
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/ensure-seed.mjs && electron .",
+    "test": "node scripts/build.mjs && node scripts/ensure-seed.mjs && node test/e2e.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "package": "node scripts/build.mjs --release && node scripts/ensure-seed.mjs && node scripts/package.mjs",
+    "seed": "node scripts/build.mjs && node scripts/seed.mjs",
+    "test:catalog": "node scripts/build.mjs && node test/catalog.mjs"
   },
-  "dependencies": {
-    "@babel/standalone": "^7.20.11",
-    "codejar": "^3.6.0",
-    "highlight.js": "^11.7.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^4.10.1",
-    "three": "^0.148.0"
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "acorn": "^8.19.2",
+    "cjs-module-lexer": "^2.3.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "esbuild-wasm": "^0.28.2",
+    "monaco-editor": "^0.58.0",
+    "playwright-core": "^1.66.1",
+    "semver": "^7.8.6",
+    "sucrase": "^3.35.1"
   }
 }

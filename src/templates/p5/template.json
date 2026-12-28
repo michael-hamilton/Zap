@@ -1,0 +1,6 @@
+{
+  "name": "p5.js",
+  "order": 4,
+  "modules": { "p5": "2.4.0" },
+  "summary": "setup() and draw(), with shapes, color, noise and input built in."
+}

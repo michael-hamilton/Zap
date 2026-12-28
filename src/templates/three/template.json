@@ -1,0 +1,6 @@
+{
+  "name": "Three.js",
+  "order": 3,
+  "modules": { "three": "0.187.0" },
+  "summary": "A 3D scene with camera, renderer and orbit controls already set up."
+}

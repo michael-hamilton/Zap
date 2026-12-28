@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zap</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-grid" viewBox="0 0 16 16"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></symbol>
+  <symbol id="i-present" viewBox="0 0 16 16"><path d="M2 2h5v2H4v3H2zM9 2h5v5h-2V4H9zM2 9h2v3h3v2H2zM12 9h2v5H9v-2h3z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 16 16"><path d="M4.6 5.6C4.7 3.4 6.100 2 8.200 2c2.100 0 3.500 1.300 3.500 3.200 0 1.400-.7 2.200-1.700 2.900-.8.600-1 .9-1 1.700v.2H6.900v-.5c0-1.300.5-2 1.500-2.700.8-.5 1.100-.9 1.100-1.500 0-.8-.6-1.300-1.400-1.300-.9 0-1.400.6-1.500 1.600zM6.800 11.500h2.300V14H6.800z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 16 16"><path d="M2 7h2.500v2.500H2zM6.750 7h2.500v2.500h-2.500zM11.500 7H14v2.500h-2.500z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="M3 5.500 8 10.500 13 5.500" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header id="bar">
+  <div id="bar-left">
+    <button id="b-projects" class="icon" data-cmd="projects" data-tip="All projects"><svg><use href="#i-grid"/></svg></button>
+    <button id="title" data-tip="Rename project"></button>
+    <input id="title-edit" aria-label="Project name" maxlength="80" spellcheck="false" hidden>
+  </div>
+  <div id="bar-right">
+    <button id="b-modules" data-cmd="modules" data-tip="Browse modules">Modules</button>
+    <button id="b-live" role="switch" data-cmd="live" data-tip="Update the output as you type"><i></i>Live</button>
+    <button id="b-run" data-cmd="run" data-tip="Run from start"><svg><use href="#i-play"/></svg>Run</button>
+    <button id="b-stop" class="icon" data-cmd="stop" data-tip="Stop"><svg><use href="#i-stop"/></svg></button>
+    <button id="b-present" class="icon" data-cmd="present" data-tip="Present output"><svg><use href="#i-present"/></svg></button>
+    <button id="b-help" class="icon" data-cmd="help" data-tip="Template guide"><svg><use href="#i-help"/></svg></button>
+  </div>
+</header>
+
+<main id="workspace" hidden>
+  <section id="editor" aria-label="Code"></section>
+  <div id="split-x" class="split" role="separator" aria-orientation="vertical" aria-label="Resize code and output" tabindex="0"></div>
+  <section id="side">
+    <div id="stage" aria-label="Output"><img id="still" alt="" hidden></div>
+    <div id="split-y" class="split" role="separator" aria-orientation="horizontal" aria-label="Resize console" tabindex="0"></div>
+    <div id="console">
+      <div id="console-head">
+        <button id="b-console" data-cmd="console" aria-expanded="true" data-tip="Show or hide console"><svg><use href="#i-chevron"/></svg>Console<span id="count"></span></button>
+        <button id="status"></button>
+      </div>
+      <div id="console-body">
+        <div id="log" role="log" tabindex="0" aria-label="Console messages"></div>
+        <label id="prompt"><span aria-hidden="true">&gt;</span><input id="repl" aria-label="Evaluate in the running sketch" placeholder="Try an expression, like width" spellcheck="false" autocomplete="off"></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="projects" hidden>
+  <div id="grid"></div>
+</main>
+
+<dialog id="new-dialog" aria-labelledby="new-h">
+  <form method="dialog">
+    <h2 id="new-h">New project</h2>
+    <label for="new-name">Name</label>
+    <input id="new-name" maxlength="80" spellcheck="false" autocomplete="off">
+    <fieldset><legend>Template</legend><div id="template-list"></div></fieldset>
+    <footer><button type="button" class="quiet" data-close>Cancel</button><button type="submit" class="solid">Create project</button></footer>
+  </form>
+</dialog>
+
+<dialog id="modules-dialog" aria-labelledby="modules-h">
+  <header>
+    <h2 id="modules-h">Modules</h2>
+    <input id="module-search" type="search" placeholder="Search these, or all of npm" aria-label="Search modules" spellcheck="false" autocomplete="off">
+    <button type="button" class="solid" data-close>Done</button>
+  </header>
+  <div class="columns">
+    <nav id="module-groups" aria-label="Module groups"></nav>
+    <div id="module-list" tabindex="-1"></div>
+  </div>
+</dialog>
+
+<dialog id="help-dialog" aria-labelledby="help-h">
+  <header><h2 id="help-h"></h2><button type="button" class="solid" data-close>Done</button></header>
+  <article id="help-body" tabindex="0"></article>
+</dialog>
+
+<div id="notice" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

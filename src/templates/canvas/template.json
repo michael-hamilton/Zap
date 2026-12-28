@@ -1,0 +1,6 @@
+{
+  "name": "Canvas",
+  "order": 1,
+  "modules": {},
+  "summary": "A blank canvas that fills the output, ready for 2D drawing or WebGL."
+}

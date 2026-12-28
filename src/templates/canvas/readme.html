@@ -1,0 +1,82 @@
+<p>You get a canvas that fills the output. The page, the canvas and its sizing are already set up, so write drawing code and nothing else.</p>
+
+<h3>What you can use</h3>
+<dl>
+<dt>ctx</dt><dd>The 2D drawing context.</dd>
+<dt>gl</dt><dd>A WebGL 2 context. A canvas can only have one kind of context, so use either <code>ctx</code> or <code>gl</code>.</dd>
+<dt>canvas</dt><dd>The canvas element, for events or to ask for a context with your own options.</dd>
+<dt>width, height</dt><dd>The canvas size in real screen pixels. Same as <code>canvas.width</code> and <code>canvas.height</code>.</dd>
+<dt>dpr</dt><dd>Screen pixels per point, 2 on a Retina display. Multiply line widths and font sizes by it if they look small.</dd>
+<dt>mouse</dt><dd><code>mouse.x</code> and <code>mouse.y</code> in canvas pixels, plus <code>mouse.down</code> and <code>mouse.over</code>.</dd>
+<dt>keys</dt><dd>Keys held right now, such as <code>keys.ArrowLeft</code> or <code>keys.Space</code>. Click the output first so it gets the keyboard.</dd>
+<dt>loop(fn)</dt><dd>Calls your function every frame with <code>t</code> (seconds so far), <code>dt</code> (seconds since the last frame) and <code>frame</code>.</dd>
+<dt>size(w, h)</dt><dd>Switches to a fixed low resolution, scaled up with sharp pixels. Call it first.</dd>
+</dl>
+
+<h3>Animate in 2D</h3>
+<pre>loop((t) => {
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = 'gold';
+  ctx.fillRect(width / 2 + Math.sin(t) * 200, height / 2, 80, 80);
+});</pre>
+
+<h3>Write pixels directly</h3>
+<pre>size(320, 200);
+const image = ctx.createImageData(width, height);
+const px = new Uint32Array(image.data.buffer);
+
+loop((t) => {
+  for (let y = 0; y &lt; height; y++)
+    for (let x = 0; x &lt; width; x++) {
+      const v = ((x ^ y) + t * 60) &amp; 255;
+      px[y * width + x] = 0xff000000 | (v &lt;&lt; 8) | v;
+    }
+  ctx.putImageData(image, 0, 0);
+});</pre>
+
+<h3>Run a fragment shader</h3>
+<pre>const vert = `#version 300 es
+void main() {
+  vec2 p = vec2(gl_VertexID &amp; 1, gl_VertexID >> 1) * 4.0 - 1.0;
+  gl_Position = vec4(p, 0, 1);
+}`;
+const frag = `#version 300 es
+precision highp float;
+uniform vec2 res;
+uniform float t;
+out vec4 color;
+void main() {
+  vec2 p = (gl_FragCoord.xy * 2.0 - res) / res.y;
+  color = vec4(0.5 + 0.5 * cos(t + p.xyx * 3.0 + vec3(0, 2, 4)), 1);
+}`;
+
+const prog = gl.createProgram();
+for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]]) {
+  const shader = gl.createShader(type);
+  gl.shaderSource(shader, src);
+  gl.compileShader(shader);
+  const log = gl.getShaderInfoLog(shader);
+  if (log) console.error(log);
+  gl.attachShader(prog, shader);
+}
+gl.linkProgram(prog);
+gl.useProgram(prog);
+gl.uniform2f(gl.getUniformLocation(prog, 'res'), width, height);
+const time = gl.getUniformLocation(prog, 't');
+
+loop((t) => {
+  gl.uniform1f(time, t);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+});</pre>
+
+<h3>Import a library</h3>
+<pre class="no-run">import * as THREE from 'https://esm.sh/three';</pre>
+<p>Web addresses need a connection. To work offline, download the module from Modules and import it by name: <code>import * as THREE from 'three'</code>.</p>
+
+<h3>How live updates work</h3>
+<ul>
+<li>Each edit restarts your code in a clean page, but <code>t</code> carries on, so animations keep their place. Run starts again from zero.</li>
+<li>If an edit doesn't work yet, the last working version keeps playing.</li>
+<li>Resizing the output restarts your code too, so <code>width</code> and <code>height</code> never change while it runs. Sketches that use <code>size()</code> just scale.</li>
+<li>Code that gets stuck in an endless loop is stopped after a few seconds. The editor keeps working.</li>
+</ul>

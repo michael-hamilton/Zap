@@ -1,0 +1,42 @@
+<p>Write components with JSX and finish with <code>render(&lt;App /&gt;)</code>. React 19 ships with Zap, so this works offline.</p>
+
+<h3>What you can use</h3>
+<dl>
+<dt>render(element)</dt><dd>Shows a component in the output.</dd>
+<dt>useState, useEffect, useRef…</dt><dd>All of React's hooks, without importing them. <code>React</code> is there too.</dd>
+<dt>css`…`</dt><dd>Adds styles to the page.</dd>
+<dt>useLoop(fn)</dt><dd>Runs a function every frame with <code>t</code>, <code>dt</code> and <code>frame</code>. The clock carries on across edits.</dd>
+</dl>
+
+<h3>A small component</h3>
+<pre>css`button { font: inherit; padding: 12px 20px; margin: 40px; }`;
+
+function Counter() {
+  const [count, setCount] = useState(0);
+  return &lt;button onClick={() => setCount(count + 1)}>Pressed {count} times&lt;/button>;
+}
+
+render(&lt;Counter />);</pre>
+
+<h3>Draw on a canvas</h3>
+<p>For fast drawing, keep state out of it and use a ref.</p>
+<pre>function Pulse() {
+  const canvas = useRef();
+  useLoop((t) => {
+    const ctx = canvas.current.getContext('2d');
+    ctx.clearRect(0, 0, 400, 400);
+    ctx.fillStyle = 'gold';
+    ctx.beginPath();
+    ctx.arc(200, 200, 100 + 60 * Math.sin(t * 3), 0, Math.PI * 2);
+    ctx.fill();
+  });
+  return &lt;canvas ref={canvas} width="400" height="400" />;
+}
+
+render(&lt;Pulse />);</pre>
+
+<h3>Good to know</h3>
+<ul>
+<li>Each edit starts your components fresh, so state goes back to its first value.</li>
+<li>For 3D, download React Three Fiber from Modules.</li>
+</ul>

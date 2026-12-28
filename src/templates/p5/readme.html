@@ -1,0 +1,54 @@
+<p>Write <code>setup()</code> and <code>draw()</code> as you would in the p5 editor. p5.js 2 ships with Zap, so this works offline.</p>
+
+<h3>What you can use</h3>
+<dl>
+<dt>setup()</dt><dd>Runs once. Make your canvas here. Use <code>createCanvas(windowWidth, windowHeight)</code> to fill the output.</dd>
+<dt>draw()</dt><dd>Runs every frame.</dd>
+<dt>mousePressed(), keyPressed()</dt><dd>These and p5's other events work when you define them. Click the output first for the keyboard.</dd>
+<dt>p5</dt><dd>The library itself, for things like <code>p5.Vector</code>.</dd>
+</dl>
+<p>p5's functions, such as <code>random()</code> and <code>color()</code>, start working inside <code>setup()</code>. Calling them at the top of the file is too early.</p>
+
+<h3>Follow the mouse</h3>
+<pre>function setup() {
+  createCanvas(windowWidth, windowHeight);
+}
+
+function draw() {
+  background(20);
+  fill('gold');
+  noStroke();
+  circle(mouseX, mouseY, 60 + 20 * sin(frameCount * 0.1));
+}</pre>
+
+<h3>3D</h3>
+<pre>function setup() {
+  createCanvas(windowWidth, windowHeight, WEBGL);
+}
+
+function draw() {
+  background(0);
+  orbitControl();
+  rotateY(frameCount * 0.01);
+  normalMaterial();
+  torus(140, 45);
+}</pre>
+
+<h3>Loading files</h3>
+<p>p5 version 2 loads with <code>await</code>, and <code>preload()</code> is gone.</p>
+<pre class="no-run">let photo;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  photo = await loadImage('https://picsum.photos/600');
+}
+
+function draw() {
+  image(photo, 0, 0);
+}</pre>
+
+<h3>Good to know</h3>
+<ul>
+<li><code>frameCount</code> starts again from zero after each edit.</li>
+<li>Older sketches written for p5 version 1 mostly work. If one doesn't, look for <code>preload()</code> first.</li>
+</ul>

@@ -1,0 +1,50 @@
+[
+  { "name": "three", "version": "0.187.0", "title": "Three.js", "group": "3D", "about": "The standard 3D library: scenes, lights, materials, model loaders and effects.", "code": "import * as THREE from 'three';" },
+  { "name": "postprocessing", "version": "6.39.6", "title": "Postprocessing", "group": "3D", "about": "Bloom, depth of field, glitch and other full-screen effects for Three.js.", "code": "import { EffectComposer, RenderPass, EffectPass, BloomEffect } from 'postprocessing';" },
+  { "name": "camera-controls", "version": "3.1.2", "title": "Camera Controls", "group": "3D", "about": "Smooth orbit, zoom and fly-to camera moves for Three.js.", "code": "import CameraControls from 'camera-controls';" },
+  { "name": "troika-three-text", "version": "0.54.0", "title": "Troika Text", "group": "3D", "about": "Sharp text at any size in Three.js scenes.", "code": "import { Text } from 'troika-three-text';" },
+  { "name": "@react-three/fiber", "version": "9.8.2", "title": "React Three Fiber", "group": "3D", "about": "Build Three.js scenes out of React components.", "code": "import { Canvas, useFrame } from '@react-three/fiber';" },
+  { "name": "@react-three/drei", "version": "10.7.9", "title": "Drei", "group": "3D", "about": "Ready-made cameras, controls, materials and shapes for React Three Fiber.", "code": "import { OrbitControls } from '@react-three/drei';" },
+  { "name": "ogl", "version": "1.0.11", "title": "OGL", "group": "3D", "about": "A tiny WebGL library that stays close to the metal.", "code": "import { Renderer, Program, Mesh, Triangle } from 'ogl';" },
+  { "name": "twgl.js", "version": "7.0.6", "title": "TWGL", "group": "3D", "about": "Small helpers that take the boilerplate out of raw WebGL.", "code": "import * as twgl from 'twgl.js';" },
+  { "name": "regl", "version": "2.1.1", "title": "regl", "group": "3D", "about": "WebGL as plain functions: describe a draw call, then call it.", "code": "import createREGL from 'regl';" },
+
+  { "name": "p5", "version": "2.4.0", "title": "p5.js", "group": "2D drawing", "about": "Friendly creative coding with shapes, color, noise and input built in.", "code": "import p5 from 'p5';" },
+  { "name": "pixi.js", "version": "8.24.0", "title": "PixiJS", "group": "2D drawing", "about": "Very fast 2D sprites, particles and filters on the GPU.", "code": "import * as PIXI from 'pixi.js';" },
+  { "name": "paper", "version": "0.17.1", "title": "Paper.js", "group": "2D drawing", "about": "Vector paths you can bend, combine, smooth and animate.", "code": "import paper from 'paper';" },
+  { "name": "two.js", "version": "0.8.26", "title": "Two.js", "group": "2D drawing", "about": "One drawing API for flat shapes in SVG, canvas or WebGL.", "code": "import Two from 'two.js';" },
+  { "name": "konva", "version": "10.14.0", "title": "Konva", "group": "2D drawing", "about": "Canvas shapes you can drag, click and layer.", "code": "import Konva from 'konva';" },
+  { "name": "roughjs", "version": "4.6.6", "title": "Rough.js", "group": "2D drawing", "about": "Shapes that look sketched by hand.", "code": "import rough from 'roughjs';" },
+  { "name": "d3", "version": "7.9.2", "title": "D3", "group": "2D drawing", "about": "Data-driven graphics: scales, shapes, maps, forces and transitions.", "code": "import * as d3 from 'd3';" },
+
+  { "name": "gsap", "version": "3.15.1", "title": "GSAP", "group": "Animation", "about": "Timelines and easing for anything with a number in it.", "code": "import { gsap } from 'gsap';" },
+  { "name": "animejs", "version": "5.1.0", "title": "Anime.js", "group": "Animation", "about": "Light animation engine with staggering, springs and SVG tools.", "code": "import { animate, stagger } from 'animejs';" },
+  { "name": "motion", "version": "15.0.3", "title": "Motion", "group": "Animation", "about": "Springs and hardware-accelerated animation, with React support.", "code": "import { animate } from 'motion';" },
+  { "name": "@tweenjs/tween.js", "version": "25.0.0", "title": "Tween.js", "group": "Animation", "about": "Simple tweens you update from your own loop.", "code": "import { Tween, Easing } from '@tweenjs/tween.js';" },
+
+  { "name": "tone", "version": "15.1.22", "title": "Tone.js", "group": "Sound", "about": "Synths, effects and a musical clock for the browser.", "code": "import * as Tone from 'tone';" },
+  { "name": "howler", "version": "2.2.4", "title": "Howler", "group": "Sound", "about": "Reliable sound file playback, sprites and spatial audio.", "code": "import { Howl } from 'howler';" },
+  { "name": "meyda", "version": "5.6.3", "title": "Meyda", "group": "Sound", "about": "Pulls loudness, brightness and pitch out of audio, for visuals that react.", "code": "import Meyda from 'meyda';" },
+
+  { "name": "simplex-noise", "version": "4.0.3", "title": "Simplex Noise", "group": "Math and color", "about": "Smooth 2D, 3D and 4D noise for terrain, flow fields and wobble.", "code": "import { createNoise3D } from 'simplex-noise';" },
+  { "name": "gl-matrix", "version": "3.4.4", "title": "glMatrix", "group": "Math and color", "about": "Fast vectors, matrices and quaternions.", "code": "import { mat4, vec3 } from 'gl-matrix';" },
+  { "name": "chroma-js", "version": "3.3.0", "title": "Chroma.js", "group": "Math and color", "about": "Color scales, mixing and conversion.", "code": "import chroma from 'chroma-js';" },
+  { "name": "culori", "version": "4.0.2", "title": "Culori", "group": "Math and color", "about": "Modern color spaces such as OKLCH, with good-looking interpolation.", "code": "import { interpolate, formatHex } from 'culori';" },
+  { "name": "seedrandom", "version": "3.0.5", "title": "Seedrandom", "group": "Math and color", "about": "Random numbers you can repeat from a seed.", "code": "import seedrandom from 'seedrandom';" },
+  { "name": "delaunator", "version": "5.1.0", "title": "Delaunator", "group": "Math and color", "about": "Turns points into triangles, very quickly.", "code": "import Delaunator from 'delaunator';" },
+  { "name": "earcut", "version": "3.3.0", "title": "Earcut", "group": "Math and color", "about": "Cuts polygons into triangles for WebGL.", "code": "import earcut from 'earcut';" },
+
+  { "name": "matter-js", "version": "0.20.0", "title": "Matter.js", "group": "Physics", "about": "Easy 2D physics: stacks, chains, springs and collisions.", "code": "import Matter from 'matter-js';" },
+  { "name": "planck", "version": "1.5.1", "title": "Planck", "group": "Physics", "about": "The Box2D physics engine, written for JavaScript.", "code": "import * as planck from 'planck';" },
+  { "name": "cannon-es", "version": "0.20.0", "title": "Cannon", "group": "Physics", "about": "Lightweight 3D physics that pairs well with Three.js.", "code": "import * as CANNON from 'cannon-es';" },
+  { "name": "@dimforge/rapier2d-compat", "version": "0.21.0", "title": "Rapier 2D", "group": "Physics", "about": "Fast, precise 2D physics in WebAssembly.", "code": "import RAPIER from '@dimforge/rapier2d-compat';\nawait RAPIER.init();" },
+  { "name": "@dimforge/rapier3d-compat", "version": "0.21.0", "title": "Rapier 3D", "group": "Physics", "about": "Fast, precise 3D physics in WebAssembly.", "code": "import RAPIER from '@dimforge/rapier3d-compat';\nawait RAPIER.init();" },
+
+  { "name": "lil-gui", "version": "0.21.0", "title": "lil-gui", "group": "Interface", "about": "Sliders and switches for tweaking a sketch while it runs.", "code": "import GUI from 'lil-gui';" },
+  { "name": "tweakpane", "version": "4.0.5", "title": "Tweakpane", "group": "Interface", "about": "A polished control panel with color pickers, points and graphs.", "code": "import { Pane } from 'tweakpane';" },
+  { "name": "stats-gl", "version": "4.2.3", "title": "Stats GL", "group": "Interface", "about": "Frame rate, CPU and GPU timing on screen.", "code": "import Stats from 'stats-gl';" },
+  { "name": "react", "version": "19.3.1", "title": "React", "group": "Interface", "about": "Interfaces from components and state.", "code": "import React, { useState } from 'react';" },
+  { "name": "react-dom", "version": "19.3.1", "title": "React DOM", "group": "Interface", "about": "Puts React components on a web page.", "code": "import { createRoot } from 'react-dom/client';" },
+  { "name": "preact", "version": "11.3.0", "title": "Preact", "group": "Interface", "about": "The React approach in a few kilobytes.", "code": "import { h, render } from 'preact';" },
+  { "name": "zustand", "version": "5.1.1", "title": "Zustand", "group": "Interface", "about": "A very small shared state store for React.", "code": "import { create } from 'zustand';" }
+]

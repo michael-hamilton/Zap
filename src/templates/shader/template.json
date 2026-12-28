@@ -1,0 +1,6 @@
+{
+  "name": "Shader",
+  "order": 2,
+  "modules": {},
+  "summary": "One full-screen fragment shader. Write GLSL and see it on every pixel."
+}

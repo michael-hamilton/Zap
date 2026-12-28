@@ -1,0 +1,45 @@
+<p>Bytebeat makes music from a single formula. Zap calls your function once forevery sample and plays what it returns.</p>
+
+<h3>What you can use</h3>
+<dl>
+<dt>bytebeat(fn, options)</dt><dd>Plays the formula. <code>t</code> counts samples. Return a whole number, where only the lowest 8 bits are heard, or <code>[left, right]</code> for stereo.</dd>
+<dt>rate</dt><dd>An option: samples per second. The classic sound is 8000.</dd>
+<dt>volume</dt><dd>An option from 0 to 1. It starts at 0.3.</dd>
+<dt>float</dt><dd>An option. Set it to <code>true</code> to return numbers from -1 to 1 instead of bytes.</dd>
+<dt>wave</dt><dd>The 1024 samples being heard right now, from -1 to 1.</dd>
+<dt>level</dt><dd>How loud it is right now, from 0 to 1.</dd>
+<dt>ctx, loop, size, mouse, keys</dt><dd>The same as in the Canvas template, for drawing your own picture.</dd>
+</dl>
+
+<h3>The picture</h3>
+<p>Each pixel is one sample and each row is 256 of them, so rhythms show up as patterns. The white line is what you're hearing. Call <code>loop()</code> to draw your own instead.</p>
+
+<h3>Some to try</h3>
+<pre>bytebeat((t) => t * ((t >> 12 | t >> 8) &amp; 63 &amp; t >> 4));</pre>
+<pre>bytebeat((t) => (t * 5 &amp; t >> 7) | (t * 3 &amp; t >> 10));</pre>
+<pre>bytebeat((t) => [t * (t >> 9 &amp; 5), t * (t >> 9 &amp; 6)], { rate: 11025 });</pre>
+
+<h3>Smooth waves and your own picture</h3>
+<pre>const notes = [220, 277.2, 329.6, 440];
+
+bytebeat((t) => {
+  const s = t / 44100;
+  const note = notes[Math.floor(s * 4) % 4];
+  return Math.sin(s * note * Math.PI * 2) * Math.exp(-(s * 4 % 1) * 3);
+}, { rate: 44100, float: true });
+
+loop(() => {
+  ctx.fillStyle = 'rgb(0 0 0 / 0.2)';
+  ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = 'gold';
+  ctx.lineWidth = 2 + level * 20;
+  ctx.beginPath();
+  wave.forEach((v, i) => ctx.lineTo(i / 1023 * width, height * (0.5 - v * 0.4)));
+  ctx.stroke();
+});</pre>
+
+<h3>Good to know</h3>
+<ul>
+<li>A saved Bytebeat project stays silent when you open it. Press Run to hear it.</li>
+<li>Stop silences it straight away.</li>
+</ul>
